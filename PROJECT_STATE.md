@@ -17,13 +17,13 @@ Brand (`SaltyLabWorks`), domain (`saltylabworks.com`), hybrid brand/personal ide
 
 ## Current status
 
-- **Completed:** Independent repository created at `/home/developer/Projects/portfolio/saltylabworks-website`, Git initialized (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), reference placeholder (`references/zeus-castillo/README.md`), `.gitignore`, `.env.example`, and empty directories (`public/`, `src/`, `tests/`).
-- **Pending:** User review/approval of Task 0 initialization; Phase 1 content inventory and project selection; import of the four `zeuscastillo.com` audit reports; Phase 2 IA & UX/UI; Phase 3 technology validation/approval (Astro candidate) and Node.js/npm setup; Phase 4 QA; Phase 5 GitHub remote and Cloudflare deployment.
-- **Blocked:** Website implementation, dependency installation, and remote deployment are intentionally paused pending user approval after Task 0.
+- **Completed:** Independent repository created at `/home/developer/Projects/portfolio/saltylabworks-website`, Git initialized (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), reference materials in `references/zeus-castillo/` (`README.md`, `audit.md`, `design-tokens.md`, `page-structure.md`, `technologies.md`), `.gitignore`, `.env.example`, and empty directories (`public/`, `src/`, `tests/`).
+- **Pending:** Phase 1 content inventory and project selection; Phase 2 IA & UX/UI; Phase 3 technology validation/approval (Astro candidate) and Node.js/npm setup; Phase 4 QA; Phase 5 GitHub remote and Cloudflare deployment.
+- **Blocked:** Website implementation, dependency installation, and remote deployment are intentionally paused pending Phase 1 content discovery and explicit user approvals.
 
 ## Current work
 
-None — Task 0 initialization complete; waiting for explicit user approval before proceeding.
+None — Task 1A (import and review of `zeuscastillo.com` design reference) is complete; waiting for user approval before proceeding.
 
 ## Completed work
 
@@ -31,24 +31,27 @@ None — Task 0 initialization complete; waiting for explicit user approval befo
   - Created `/home/developer/Projects/portfolio/saltylabworks-website` and initialized independent Git repository on branch `main`.
   - Created governance, planning, workflow, deployment, reset, and reference documentation plus `.gitignore`, `.env.example`, and empty `public/`, `src/`, `tests/` directories.
   - Recorded initial commit on `main` (see `git log -1`).
+- **Task 1A — Import and Review Design Reference (`zeuscastillo.com`):**
+  - Reviewed all four source-based reconnaissance reports (`audit.md`, `design-tokens.md`, `page-structure.md`, `technologies.md`) in `references/zeus-castillo/`.
+  - Updated `references/zeus-castillo/README.md` to reflect the imported reports and their source-only reconnaissance scope.
+  - Synthesized IA, visual design tokens, responsive behavior, technical approach, and candidate patterns for SaltyLabWorks without copying content, code, or branding.
 
 ## Open issues
 
 - Node.js and npm are not yet installed on the host (expected; deferred until Phase 3).
-- Four existing `zeuscastillo.com` audit reports are not yet imported into `references/zeus-castillo/`.
+- Reference audit reports in `references/zeus-castillo/` are source-based only (no Chromium/Playwright rendered screenshots or live DOM verification).
 - Static contact mechanism, GitHub remote repository, and Cloudflare deployment target details remain to be finalized in later phases.
 
 ## Next approved actions
 
-1. Present Task 0 initialization report to the user and wait for explicit approval.
-2. Upon user direction, begin Phase 1 discovery: collect/review content inventory, career narrative, and production vs. personal/homelab project list.
-3. Import the four existing `zeuscastillo.com` audit reports into `references/zeus-castillo/` when provided by the user.
+1. Present Task 1A reference review and synthesis to the user and wait for explicit approval.
+2. Upon user direction, begin Phase 1 content discovery: collect/review content inventory, career narrative, and production vs. personal/homelab project list.
 
 ## Last handover
 
 - **Last working agent:** Google Anti-gravity
-- **Last completed task:** Task 0 — Project Initialization and Lightweight Multi-Agent Governance
+- **Last completed task:** Task 1A — Import and Review Design Reference (`references/zeus-castillo/`)
 - **Git branch:** `main`
 - **Last known commit:** Initial commit on `main` (see `git log -1`)
-- **Outstanding changes:** None (clean working tree expected after Task 0 commit)
-- **Next recommended action:** Await explicit user approval before starting Phase 1 content discovery or technology validation.
+- **Outstanding changes:** Untracked `references/zeus-castillo/{audit,design-tokens,page-structure,technologies}.md`; modified `references/zeus-castillo/README.md` and `PROJECT_STATE.md`.
+- **Next recommended action:** Await user approval of Task 1A, then proceed to Phase 1 content inventory and project selection.
