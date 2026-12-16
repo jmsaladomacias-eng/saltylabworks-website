@@ -1,0 +1,18 @@
+%% C4 System Context — SaltyLabWorks Website (Runtime Context)
+%% Status: Static portfolio direction and EN/ES/FR scope are approved; site is not yet built.
+%% Note: Git, CI/CD, and Cloudflare hosting infrastructure are modeled in deployment.mmd.
+
+flowchart LR
+    Visitor["Website Visitor\n(Recruiter, Hiring Manager,\nVendor/Partner, Future Client)"]
+    Owner["Portfolio Owner\n(Recipient of inquiries via\nexternal channels)"]
+
+    Website["SaltyLabWorks Website\n(saltylabworks.com)\n[Approved: Static Multilingual Portfolio\nStatus: Not yet implemented]"]
+
+    ExtProfiles["External Contact & Profile Links\n(Email / LinkedIn / Public Links)\n[Status: Proposed / Pending Phase 1]"]
+    ContactService["External Form Endpoint\n[Status: Unresolved — only if\nstatic form is chosen over direct links]"]
+
+    Visitor -->|"Browses EN / ES / FR portfolio (HTTPS)"| Website
+    Website -.->|"Links visitor to (Proposed)"| ExtProfiles
+    Website -.->|"Submits inquiry if adopted (Unresolved)"| ContactService
+    ExtProfiles -.->|"Delivers outreach to (Proposed)"| Owner
+    ContactService -.->|"Forwards inquiry to (Unresolved)"| Owner

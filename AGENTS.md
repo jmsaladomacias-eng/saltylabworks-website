@@ -59,3 +59,17 @@ Avoid:
 - Duplicated work or elaborate project-management processes.
 
 If a choice does not materially improve the website or its maintainability, do not introduce it.
+
+## 5. Living Diagrams Maintenance Policy
+
+**Diagrams are living project documentation.** Canonical editable Mermaid sources live in `docs/diagrams/*.mmd`.
+
+Every agent working on this repository must:
+
+1. Read the relevant diagrams before making architectural, information architecture, navigation, or deployment changes.
+2. Update affected Mermaid diagrams whenever an approved decision or implementation changes the represented system.
+3. Keep diagrams consistent with the actual code and approved project documentation.
+4. Distinguish current implementation, approved design, and proposals.
+5. Never represent a proposed feature or technology as implemented.
+6. Avoid unnecessary diagram changes when the underlying system has not changed.
+7. Validate Mermaid syntax where practical.

@@ -1,0 +1,21 @@
+%% C4 Container — SaltyLabWorks Website
+%% Status: Static architecture approved (no backend, DB, CMS, CRM, auth, or API).
+%% Technology stack (Astro candidate + Node.js) is UNRESOLVED and pending Phase 3 approval.
+
+flowchart TD
+    Visitor["Website Visitor (Browser)"]
+
+    subgraph StaticSite["SaltyLabWorks Static Website (Approved Architecture)"]
+        Pages["Localized Static HTML Pages\n(EN primary, ES, FR)\n[Unresolved: SSG / Astro candidate]"]
+        Assets["Static CSS, Minimal JS & Media\n(Responsive, Accessible, SEO)\n[Unresolved: Styling & Asset Pipeline]"]
+        Content["Structured Portfolio Content\n(Markdown / JSON / Data Files)\n[Status: Pending Phase 1 Discovery]"]
+        ContactUI["Contact Section / Links\n[Unresolved: Direct links vs. static-compatible form]"]
+    end
+
+    ExtLinks["External Destinations\n(Email / LinkedIn / Public Project Links)\n[Pending Verification]"]
+
+    Visitor -->|"HTTPS GET"| Pages
+    Pages --> Assets
+    Content -.->|"Compiled at build time into"| Pages
+    Pages --> ContactUI
+    ContactUI -.->|"Outbound links (Proposed)"| ExtLinks

@@ -17,41 +17,46 @@ Brand (`SaltyLabWorks`), domain (`saltylabworks.com`), hybrid brand/personal ide
 
 ## Current status
 
-- **Completed:** Independent repository created at `/home/developer/Projects/portfolio/saltylabworks-website`, Git initialized (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), reference materials in `references/zeus-castillo/` (`README.md`, `audit.md`, `design-tokens.md`, `page-structure.md`, `technologies.md`), `.gitignore`, `.env.example`, and empty directories (`public/`, `src/`, `tests/`).
-- **Pending:** Phase 1 content inventory and project selection; Phase 2 IA & UX/UI; Phase 3 technology validation/approval (Astro candidate) and Node.js/npm setup; Phase 4 QA; Phase 5 GitHub remote and Cloudflare deployment.
+- **Completed:** Independent repository created at `/home/developer/Projects/portfolio/saltylabworks-website`, Git initialized (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), living Mermaid diagrams (`docs/diagrams/*.mmd` — `information-architecture.mmd`, `c4-context.mmd`, `c4-container.mmd`, `deployment.mmd`, `project-roadmap.mmd`) with maintenance policy in `AGENTS.md`, reference materials in `references/zeus-castillo/` (committed at `3320b03`), `.gitignore`, `.env.example`, and empty directories (`public/`, `src/`, `tests/`).
+- **Pending:** Phase 1 content discovery (owner's master CV and verified content inputs); Phase 2 IA & UX/UI; Phase 3 technology validation/approval (Astro candidate) and Node.js/npm setup; Phase 4 QA; Phase 5 GitHub remote and Cloudflare deployment.
 - **Blocked:** Website implementation, dependency installation, and remote deployment are intentionally paused pending Phase 1 content discovery and explicit user approvals.
 
 ## Current work
 
-None — Task 1A (import and review of `zeuscastillo.com` design reference) is complete; waiting for user approval before proceeding.
+None — Task 1B / 1B.1 (living Mermaid diagrams, C4 runtime context review, and governance update) is complete and committed on `main`; waiting for Phase 1 content inputs (starting with the owner's master CV).
 
 ## Completed work
 
 - **Task 0 — Project Initialization and Lightweight Multi-Agent Governance:**
-  - Created `/home/developer/Projects/portfolio/saltylabworks-website` and initialized independent Git repository on branch `main`.
+  - Created `/home/developer/Projects/portfolio/saltylabworks-website` and initialized independent Git repository on branch `main` (`ed2b260`).
   - Created governance, planning, workflow, deployment, reset, and reference documentation plus `.gitignore`, `.env.example`, and empty `public/`, `src/`, `tests/` directories.
-  - Recorded initial commit on `main` (see `git log -1`).
 - **Task 1A — Import and Review Design Reference (`zeuscastillo.com`):**
   - Reviewed all four source-based reconnaissance reports (`audit.md`, `design-tokens.md`, `page-structure.md`, `technologies.md`) in `references/zeus-castillo/`.
-  - Updated `references/zeus-castillo/README.md` to reflect the imported reports and their source-only reconnaissance scope.
-  - Synthesized IA, visual design tokens, responsive behavior, technical approach, and candidate patterns for SaltyLabWorks without copying content, code, or branding.
+  - Updated `references/zeus-castillo/README.md` and synthesized IA, design tokens, responsive behavior, and candidate patterns (`3320b03`).
+- **Task 1B & 1B.1 — Git Consolidation, Living Diagrams, C4 Review & Content Discovery Preparation:**
+  - Committed Task 1A reference audit changes on `main` (`3320b03`).
+  - Created and syntax-validated five living Mermaid diagrams in `docs/diagrams/`: `information-architecture.mmd`, `c4-context.mmd` (refined to runtime context only, separating dev/CI/CD into `deployment.mmd`), `c4-container.mmd`, `deployment.mmd`, and `project-roadmap.mmd`.
+  - Added the mandatory Living Diagrams Maintenance Policy to `AGENTS.md` (Section 5).
+  - Prepared Phase 1 content discovery questions and committed Task 1B/1B.1 changes on `main` (`Add living Mermaid architecture and project diagrams`; see `git log -1`).
 
 ## Open issues
 
 - Node.js and npm are not yet installed on the host (expected; deferred until Phase 3).
 - Reference audit reports in `references/zeus-castillo/` are source-based only (no Chromium/Playwright rendered screenshots or live DOM verification).
-- Static contact mechanism, GitHub remote repository, and Cloudflare deployment target details remain to be finalized in later phases.
+- Phase 1 content inputs (owner's master CV, verified achievements, project selection, and contact details) are not yet provided.
+- Static site generator (Astro candidate), static contact mechanism, GitHub remote repository, and Cloudflare deployment target details remain unresolved.
 
 ## Next approved actions
 
-1. Present Task 1A reference review and synthesis to the user and wait for explicit approval.
-2. Upon user direction, begin Phase 1 content discovery: collect/review content inventory, career narrative, and production vs. personal/homelab project list.
+1. Provide the owner's master CV and verified answers to the Phase 1 content discovery questions.
+2. Compile the Phase 1 content inventory and production vs. personal/homelab project selection for user approval.
+3. Proceed to Phase 2 (Information Architecture & UX/UI) after Phase 1 content sign-off.
 
 ## Last handover
 
 - **Last working agent:** Google Anti-gravity
-- **Last completed task:** Task 1A — Import and Review Design Reference (`references/zeus-castillo/`)
+- **Last completed task:** Task 1B.1 — C4 Diagram Review, Finalization & Git Commit
 - **Git branch:** `main`
-- **Last known commit:** Initial commit on `main` (see `git log -1`)
-- **Outstanding changes:** Untracked `references/zeus-castillo/{audit,design-tokens,page-structure,technologies}.md`; modified `references/zeus-castillo/README.md` and `PROJECT_STATE.md`.
-- **Next recommended action:** Await user approval of Task 1A, then proceed to Phase 1 content inventory and project selection.
+- **Last known commit:** `Add living Mermaid architecture and project diagrams` on `main` (see `git log -1`)
+- **Outstanding changes:** None (clean working tree)
+- **Next recommended action:** Provide the owner's master CV and Phase 1 content discovery inputs.

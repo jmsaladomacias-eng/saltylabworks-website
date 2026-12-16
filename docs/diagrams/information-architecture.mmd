@@ -1,0 +1,40 @@
+%% Information Architecture — SaltyLabWorks Website
+%% Status: Approved languages (EN primary; ES/FR secondary) and portfolio-first scope.
+%% Initial sections are proposed/planned pending Phase 1/2 discovery and approval.
+
+flowchart TD
+    Root["SaltyLabWorks Website (saltylabworks.com)"] --> Lang["Language Editions (Approved)"]
+    Lang --> EN["English /en or / (Primary)"]
+    Lang --> ES["Spanish /es (Secondary)"]
+    Lang --> FR["French /fr (Secondary)"]
+
+    EN --> Nav["Primary Navigation (Proposed)"]
+    ES -.->|"Mirrors IA"| Nav
+    FR -.->|"Mirrors IA"| Nav
+
+    Nav --> Home["Home (Proposed)"]
+    Nav --> Expertise["Expertise / Capabilities (Proposed)"]
+    Nav --> Projects["Projects (Proposed)"]
+    Nav --> About["About / Career (Proposed)"]
+    Nav --> Contact["Contact (Proposed)"]
+
+    Home --> HomePos["Positioning Headline & Summary"]
+    Home --> HomeCTA["Primary CTA -> Contact"]
+    Home --> HomeOverview["Key Capabilities & Highlights"]
+
+    Expertise --> ExpArch["Enterprise & Solution Architecture"]
+    Expertise --> ExpCloud["Cloud, Multicloud & Infrastructure"]
+    Expertise --> ExpSales["Sales Engineering & Presales"]
+    Expertise --> ExpAI["AI & Security / Modernization"]
+
+    Projects --> ProjProd["Production / Enterprise Work (Strict Separation)"]
+    Projects --> ProjLab["Personal & Homelab Projects (Strict Separation)"]
+
+    About --> AboutCareer["Career Narrative & Timeline"]
+    About --> AboutCreds["Certifications, Education & Languages"]
+
+    Contact --> ContactMech["Direct Channels (Unresolved: email / social / static form)"]
+
+    HomeCTA --> Contact
+    HomeOverview --> Expertise
+    HomeOverview --> Projects
