@@ -25,6 +25,7 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 - **Static Site Generator:** Astro with static output, validated in Task 3A for the approved static, multilingual, SEO-friendly, accessible, Cloudflare-compatible architecture.
 - **Lifecycle governance:** The initial build uses Phases 4 and 5 for QA and launch; after launch, changes follow the documented Continuous Operation & Improvement lifecycle in `docs/WORKFLOW.md`.
 - **Review and release principles:** Feature branches, Pull Requests, appropriate validation, explicit approval, preview inspection, production verification, and rollback documentation are approved workflow principles. No direct unreviewed production changes are permitted.
+- **GitHub Publication:** The owner approved a **public** GitHub repository planned as `saltylabworks-website`. The repository has not yet been created; remote configuration, initial push, CI/CD, and Cloudflare deployment remain pending.
 
 ## 2. Proposals (Pending Explicit User Approval)
 
@@ -35,7 +36,7 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 
 - Remaining publication decisions from the content inventory: career narrative wording and any future verified selection of production vs. personal/homelab projects for publication.
 - Availability of the four existing `zeuscastillo.com` audit reports to import into `references/zeus-castillo/`.
-- Remote GitHub repository creation and Cloudflare deployment configuration details (Cloudflare Pages / Workers Static Assets, DNS cutover timing).
+- Public GitHub repository creation for `saltylabworks-website`; subsequent remote configuration, initial push, CI/CD, and Cloudflare deployment configuration details (Cloudflare Pages / Workers Static Assets, DNS cutover timing).
 
 ## 4. Target Technical Configuration — Pending Implementation
 

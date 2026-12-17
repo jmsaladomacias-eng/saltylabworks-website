@@ -21,12 +21,12 @@ Brand (`SaltyLabWorks`), domain (`saltylabworks.com`), hybrid brand/personal ide
 ## Current status
 
 - **Completed:** Independent repository (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), living Mermaid diagrams (`docs/diagrams/*.mmd`), reference audit (`references/zeus-castillo/`), Phase 1 content inventory (`docs/content/content-inventory.md`), Phase 2 deliverables (`docs/design/design-system.md`, `components.md`, `visual-references.md`, `information-architecture.md`, `wireframes.md`, `wireframes-desktop.mmd`, `wireframes-mobile.mmd`, `docs/content/content-mapping.md`, updated `docs/diagrams/information-architecture.mmd`), Phase 3 Astro frontend (`src/`, `astro.config.mjs`, `package.json`), and Phase 4A Playwright QA suite (`playwright.config.ts`, `tests/portfolio.spec.ts`, `@playwright/test` devDependency).
-- **Pending:** Accepted post-publication visual inspection backlog; resolution of remaining non-contact publication details; Phase 5 GitHub remote and Cloudflare deployment.
-- **Blockers:** None for the immediate publication workflow. Automated validation is recorded as build PASS, 34/34 Playwright tests PASS, and `git diff --check` PASS.
+- **Pending:** Public creation of the planned GitHub repository `saltylabworks-website`; GitHub remote, initial push, CI/CD, and Cloudflare deployment remain pending. Detailed visual inspection remains an accepted post-publication deferral.
+- **Blockers:** The public GitHub repository must be created before a remote can be configured or the initial commit pushed. Local validation is recorded as Astro build PASS, 34/34 Playwright tests PASS, and `git diff --check` PASS. Visual QA remains deferred, not completed.
 
 ## Current work
 
-Task 4A and the Phase 4 metadata/responsive checks are implemented and verified: the production build passes and all 34 Playwright tests pass. The owner has accepted deferral of detailed visual inspection and additional responsive optimization until after initial publication.
+The initial implementation is committed locally as `cac4dea` (`feat: launch multilingual SaltyLabWorks portfolio foundation`); the working tree was clean after that commit. Astro production build and all 34 Playwright tests pass. The owner has approved a public GitHub repository named `saltylabworks-website`; creating that repository is the next pending action. GitHub remote configuration, initial push, CI/CD, and Cloudflare deployment remain pending. Detailed visual inspection and additional responsive optimization remain explicitly deferred, not completed.
 
 ## Completed work
 
@@ -120,8 +120,8 @@ Continuous post-launch operation is governed by the lifecycle documented in `doc
 ## Last handover
 
 - **Last working agent:** OpenAI Codex
-- **Last completed task:** Phase 4 final pre-commit cleanup: public project content, localization, and regression-test hygiene
+- **Last completed task:** Local initial commit and public GitHub publication preparation (`cac4dea`)
 - **Git branch:** `main`
-- **Last known commit:** `d7bd438` (`Complete Phase 1 professional content discovery`)
-- **Outstanding changes:** Pre-existing modified `.gitignore`, `DECISIONS.md`, `PROJECT_STATE.md`, `README.md`, `ROADMAP.md`, `docs/DEPLOYMENT.md`, `docs/WORKFLOW.md`, and `docs/diagrams/*.mmd`; untracked Astro implementation, tests, assets, package manifests, and design/content documentation remain preserved.
-- **Next recommended action:** Prepare the Phase 5 GitHub and Cloudflare deployment workflow; retain detailed visual inspection and responsive optimization as post-launch backlog items.
+- **Last known commit:** `cac4dea` (`feat: launch multilingual SaltyLabWorks portfolio foundation`)
+- **Outstanding changes:** Intentional uncommitted updates to `DECISIONS.md`, `PROJECT_STATE.md`, and `ROADMAP.md` from this publication-preparation task.
+- **Next recommended action:** Create the public GitHub repository `saltylabworks-website`; only then configure its remote and push `cac4dea`. Keep CI/CD and Cloudflare deployment pending, and retain detailed visual inspection and responsive optimization as post-publication backlog items.
