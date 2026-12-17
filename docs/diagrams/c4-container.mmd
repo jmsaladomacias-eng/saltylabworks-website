@@ -1,21 +1,21 @@
 %% C4 Container — SaltyLabWorks Website
 %% Status: Static architecture approved (no backend, DB, CMS, CRM, auth, or API).
-%% Technology stack (Astro candidate + Node.js) is UNRESOLVED and pending Phase 3 approval.
+%% Technology stack: Astro + Node.js LTS; initialized in Phase 3 Task 3A.
 
 flowchart TD
     Visitor["Website Visitor (Browser)"]
 
     subgraph StaticSite["SaltyLabWorks Static Website (Approved Architecture)"]
-        Pages["Localized Static HTML Pages\n(EN primary, ES, FR)\n[Unresolved: SSG / Astro candidate]"]
-        Assets["Static CSS, Minimal JS & Media\n(Responsive, Accessible, SEO)\n[Unresolved: Styling & Asset Pipeline]"]
-        Content["Structured Portfolio Content\n(Markdown / JSON / Data Files)\n[Status: Pending Phase 1 Discovery]"]
-        ContactUI["Contact Section / Links\n[Unresolved: Direct links vs. static-compatible form]"]
+        Pages["Localized Static HTML Pages\n(EN primary, ES, FR)\n[Implemented: Astro static output]"]
+        Assets["Shared Astro CSS + minimal JS\n(Responsive, Accessible, SEO)\n[Implemented: src/styles + components]"]
+        Content["Localized structured content\n(TypeScript data + Astro components)\n[Implemented: EN / ES / FR foundation]"]
+        ContactUI["Contact Section / LinkedIn Link\n[Implemented: LinkedIn-only public contact]"]
     end
 
-    ExtLinks["External Destinations\n(Email / LinkedIn / Public Project Links)\n[Pending Verification]"]
+    ExtLinks["External Destination\n(Verified LinkedIn Profile)"]
 
     Visitor -->|"HTTPS GET"| Pages
     Pages --> Assets
     Content -.->|"Compiled at build time into"| Pages
     Pages --> ContactUI
-    ContactUI -.->|"Outbound links (Proposed)"| ExtLinks
+    ContactUI -->|"Outbound link"| ExtLinks

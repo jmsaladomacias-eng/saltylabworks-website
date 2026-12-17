@@ -2,17 +2,22 @@
 %% Source of Truth: ROADMAP.md
 
 flowchart LR
-    P0["Phase 0: Dev Environment & Governance\n(In Progress — Repo & docs ready; Node/npm deferred)"]
-    P1["Phase 1: Discovery & Content\n(In Progress — Brand/langs approved; content inventory pending)"]
-    P2["Phase 2: Information Architecture & UX/UI\n(Pending)"]
-    P3["Phase 3: Tech Selection & Frontend Dev\n(Pending — Astro candidate awaits approval)"]
-    P4["Phase 4: QA & Testing\n(Pending)"]
+    P0["Phase 0: Dev Environment & Governance\n(Complete)"]
+    P1["Phase 1: Discovery & Content\n(Complete — remaining publication decisions tracked)"]
+    P2["Phase 2: Information Architecture & UX/UI\n(Complete)"]
+    P3["Phase 3: Tech Selection & Frontend Dev\n(Complete — Tasks 3A–3D approved)"]
+    P4["Phase 4: QA & Testing\n(Current — automated validation complete; detailed visual QA deferred by owner)"]
     P5["Phase 5: Cloudflare Deployment & Launch\n(Pending)"]
+    P6["Mode B: Continuous Operation & Improvement\n(Post-launch target — Not configured)"]
 
-    P0 --> P1 --> P2 --> P3 --> P4 --> P5
+    P0 --> P1 --> P2 --> P3 --> P4 --> P5 --> P6
+
+    P6 -.->|"Backlog / next approved change"| P3
 
     classDef inProgress fill:#FFF4E5,stroke:#D97706,color:#1F2937
+    classDef complete fill:#ECFDF5,stroke:#059669,color:#064E3B
     classDef pending fill:#F3F4F6,stroke:#6B7280,color:#374151
 
-    class P0,P1 inProgress
-    class P2,P3,P4,P5 pending
+    class P4 inProgress
+    class P0,P1,P2,P3 complete
+    class P5,P6 pending

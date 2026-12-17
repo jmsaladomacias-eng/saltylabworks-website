@@ -12,8 +12,8 @@ Repository for **SaltyLabWorks** (`saltylabworks.com`), a multilingual static pr
 - `PROJECT_STATE.md` — Operational source of truth for current progress and agent handover.
 - `docs/` — Operational guides (`WORKFLOW.md`, `DEPLOYMENT.md`, `PROJECT_RESET.md`).
 - `references/` — Design inspiration notes (see `references/zeus-castillo/README.md`).
-- `public/`, `src/`, `tests/` — Reserved directories for website assets, source code, and tests (not yet populated).
+- `public/`, `src/`, `tests/` — Website assets, Astro source, and Playwright tests.
 
 ## Current Status
 
-Repository initialized (Task 0). Technology selection, dependencies, content development, and website implementation have not started yet. See `PROJECT_STATE.md` for details.
+Phase 4 (QA and testing) is the current phase. The multilingual Astro site is build-validated and the 34-test Playwright suite passes across the documented viewport set. Detailed visual inspection is an accepted owner deferral for the post-launch backlog. Phase 5 deployment to GitHub and Cloudflare remains pending. See `PROJECT_STATE.md` and `ROADMAP.md` for details.

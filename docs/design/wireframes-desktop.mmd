@@ -1,0 +1,37 @@
+%% Desktop Wireframe Layout (>= 960px, 1080px max-width)
+%% Status: Proposed (Phase 2C)
+
+flowchart TD
+    Header["Sticky Header (56px): Brand | Home, Expertise, Projects, Career, Contact | EN/ES/FR"]
+    Header --> Hero
+
+    subgraph Hero["Hero Section (#top) - 2 Columns (1.15fr : 0.85fr)"]
+        HeroLeft["Left: Eyebrow + H1 Positioning + 2-Line Summary + Primary/Secondary CTAs"]
+        HeroRight["Right Aside: At-a-Glance Card (Owner, Oracle Role, 15+ Yrs, Languages, Certs)"]
+    end
+
+    Hero --> Expertise
+
+    subgraph Expertise["Expertise / Capabilities (#expertise) - 3x2 Card Grid"]
+        E1["Architecture"] --- E2["Cloud & Infra"] --- E3["Security & Compliance"]
+        E4["Data, AI & Obs."] --- E5["Networking & Systems"] --- E6["Leadership & Presales"]
+    end
+
+    Expertise --> Projects
+
+    subgraph Projects["Selected Projects (#projects) - 2-Column Grid"]
+        P1["[Enterprise Experience] Multicloud & Hybrid Patterns"]
+        P2["[Enterprise Experience] GenAI & AI Services Integration"]
+        P3["[Enterprise Experience] Telecom Observability & ETL"]
+        P4["[Personal / Homelab] Immich on Kubernetes (Pending)"]
+    end
+
+    Projects --> Career
+
+    subgraph Career["About / Career (#career) - 2 Columns (65% : 35%)"]
+        CareerMain["Left: 9-Role Reverse-Chronological Timeline (2008-Present)"]
+        CareerSide["Right Sidebar: Education | Awarded Certs | Training | Languages"]
+    end
+
+    Career --> Contact["Contact (#contact): Invitation + LinkedIn + Approved Email/Form (TBD)"]
+    Contact --> Footer["Footer: SaltyLabWorks Attribution | Quick Links | EN/ES/FR"]

@@ -1,40 +1,33 @@
 %% Information Architecture — SaltyLabWorks Website
-%% Status: Approved languages (EN primary; ES/FR secondary) and portfolio-first scope.
-%% Initial sections are proposed/planned pending Phase 1/2 discovery and approval.
+%% Approved: Static routes (/, /es/, /fr/), portfolio-first, no commercial Services section.
+%% Implemented: shared Astro single-page core flow per language + optional future project detail routes.
 
 flowchart TD
-    Root["SaltyLabWorks Website (saltylabworks.com)"] --> Lang["Language Editions (Approved)"]
-    Lang --> EN["English /en or / (Primary)"]
-    Lang --> ES["Spanish /es (Secondary)"]
-    Lang --> FR["French /fr (Secondary)"]
+    Root["SaltyLabWorks Website (saltylabworks.com)"] --> Lang["Static Language Routes (Approved)"]
+    Lang --> EN["English: / (Primary)"]
+    Lang --> ES["Spanish: /es/ (Secondary)"]
+    Lang --> FR["French: /fr/ (Secondary)"]
 
-    EN --> Nav["Primary Navigation (Proposed)"]
-    ES -.->|"Mirrors IA"| Nav
-    FR -.->|"Mirrors IA"| Nav
+    EN --> Core["Single-Page Core Flow (Implemented foundation)"]
+    ES -.->|"Mirrors structure"| Core
+    FR -.->|"Mirrors structure"| Core
 
-    Nav --> Home["Home (Proposed)"]
-    Nav --> Expertise["Expertise / Capabilities (Proposed)"]
-    Nav --> Projects["Projects (Proposed)"]
-    Nav --> About["About / Career (Proposed)"]
-    Nav --> Contact["Contact (Proposed)"]
+    Core --> Hero["Home / Hero (#top)"]
+    Core --> Expertise["Expertise / Capabilities (#expertise)"]
+    Core --> Projects["Projects (#projects)"]
+    Core --> Career["About / Career (#career)"]
+    Core --> Contact["Contact (#contact)"]
 
-    Home --> HomePos["Positioning Headline & Summary"]
-    Home --> HomeCTA["Primary CTA -> Contact"]
-    Home --> HomeOverview["Key Capabilities & Highlights"]
+    Hero --> HeroPos["Positioning Headline & Summary"]
+    Hero --> HeroAside["At-a-Glance Credibility Panel"]
+    Hero --> HeroCTA["Primary CTA -> #contact"]
 
-    Expertise --> ExpArch["Enterprise & Solution Architecture"]
-    Expertise --> ExpCloud["Cloud, Multicloud & Infrastructure"]
-    Expertise --> ExpSales["Sales Engineering & Presales"]
-    Expertise --> ExpAI["AI & Security / Modernization"]
+    Expertise --> ExpGrid["6 Capability Domains (Verified CV Skills)"]
 
-    Projects --> ProjProd["Production / Enterprise Work (Strict Separation)"]
-    Projects --> ProjLab["Personal & Homelab Projects (Strict Separation)"]
+    Projects --> ProjEnt["Enterprise Experience (Generalized Patterns)"]
+    Projects -.->|"Future optional deep-dive"| ProjDetail["/projects/slug (Proposed Future Expansion)"]
 
-    About --> AboutCareer["Career Narrative & Timeline"]
-    About --> AboutCreds["Certifications, Education & Languages"]
+    Career --> CareerTL["9-Role Timeline (2008-Present)"]
+    Career --> CareerSide["Education, Certs, Training & Languages"]
 
-    Contact --> ContactMech["Direct Channels (Unresolved: email / social / static form)"]
-
-    HomeCTA --> Contact
-    HomeOverview --> Expertise
-    HomeOverview --> Projects
+    Contact --> ContactLinkedIn["LinkedIn Profile (Verified; public contact channel)"]

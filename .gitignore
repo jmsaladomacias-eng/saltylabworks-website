@@ -27,3 +27,7 @@ Thumbs.db
 
 # Private reference materials (e.g. master CV)
 references/private/
+
+# Test outputs
+test-results/
+playwright-report/

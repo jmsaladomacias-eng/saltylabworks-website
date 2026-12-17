@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../data/content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { locale: Locale; title: string; description: string; brandLabel: string; nav: { home: string; expertise: string; projects: string; career: string; contact: string }; languageLabel: string; menuLabel: string; closeLabel: string; skipLabel: string; primaryNavLabel: string; footerNavLabel: string; footer: string; }
+const { locale, title, description, brandLabel, nav, languageLabel, menuLabel, closeLabel, skipLabel, primaryNavLabel, footerNavLabel, footer } = Astro.props;
+const paths = { en: '/', es: '/es/', fr: '/fr/' };
+const origin = import.meta.env.PROD ? 'https://saltylabworks.com' : Astro.url.origin;
+---
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={`${origin}${paths[locale]}`} />
+    {Object.entries(paths).map(([lang, path]) => <link rel="alternate" hreflang={lang} href={`${origin}${path}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${origin}/`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{skipLabel}</a>
+    <Header locale={locale} nav={nav} brandLabel={brandLabel} languageLabel={languageLabel} menuLabel={menuLabel} closeLabel={closeLabel} primaryNavLabel={primaryNavLabel} />
+    <main id="main-content"><slot /></main>
+    <Footer locale={locale} nav={nav} footer={footer} footerNavLabel={footerNavLabel} />
+  </body>
+</html>

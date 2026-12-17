@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../data/content';
+interface Props { locale: Locale; nav: Record<string, string>; brandLabel: string; languageLabel: string; menuLabel: string; closeLabel: string; primaryNavLabel: string; }
+const { locale, nav, brandLabel, languageLabel, menuLabel, closeLabel, primaryNavLabel } = Astro.props;
+const paths = { en: '/', es: '/es/', fr: '/fr/' };
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={paths[locale]} aria-label={brandLabel}>SaltyLabWorks<span aria-hidden="true">.</span></a>
+    <nav class="desktop-nav" aria-label={primaryNavLabel}>
+      <a href="#top">{nav.home}</a><a href="#expertise">{nav.expertise}</a><a href="#projects">{nav.projects}</a><a href="#career">{nav.career}</a><a href="#contact">{nav.contact}</a>
+    </nav>
+    <div class="header-actions">
+      <nav class="language-nav" aria-label={languageLabel}>
+        {Object.entries(paths).map(([lang, path]) => <a class:list={{ active: locale === lang }} href={path} lang={lang} hreflang={lang} aria-current={locale === lang ? 'page' : undefined}>{lang.toUpperCase()}</a>)}
+      </nav>
+      <button class="menu-toggle" type="button" aria-label={menuLabel} aria-expanded="false" aria-controls="mobile-nav" data-open-label={menuLabel} data-close-label={closeLabel}><span class="menu-label">{menuLabel}</span><span class="menu-icon" aria-hidden="true">☰</span></button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav container" aria-label={primaryNavLabel} hidden>
+    <a href="#top">{nav.home}</a><a href="#expertise">{nav.expertise}</a><a href="#projects">{nav.projects}</a><a href="#career">{nav.career}</a><a href="#contact">{nav.contact}</a>
+  </nav>
+</header>
+<script is:inline define:vars={{ closeLabel }}>
+  const toggle = document.querySelector('.menu-toggle');
+  const mobileNav = document.querySelector('#mobile-nav');
+  const menuLabel = toggle?.querySelector('.menu-label');
+  const setOpen = (open) => { if (!toggle || !mobileNav) return; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? toggle.dataset.closeLabel || closeLabel : toggle.dataset.openLabel || 'Menu'); mobileNav.hidden = !open; if (menuLabel) menuLabel.textContent = open ? closeLabel : toggle.dataset.openLabel || menuLabel.textContent || ''; };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+</script>

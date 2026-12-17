@@ -1,0 +1,22 @@
+%% Mobile Wireframe Layout (390px, 16px side padding, 1-column stack)
+%% Status: Proposed (Phase 2C)
+
+flowchart TD
+    MHeader["Sticky Header: Brand | EN/ES/FR | Accessible Menu Toggle"]
+    MMenu["Expanded Menu Panel (on toggle): Home, Expertise, Projects, Career, Contact"]
+    MHeader -.->|"aria-expanded"| MMenu
+    MHeader --> MHero
+
+    subgraph MHero["Hero (#top) - Stacked 1fr"]
+        MH1["Eyebrow + H1 Positioning + 2-Line Summary"]
+        MCTA["Primary CTA (Get in touch) + Secondary CTA (View Experience)"]
+        MAside["At-a-Glance Credibility Card"]
+        MH1 --> MCTA --> MAside
+    end
+
+    MHero --> MExp["Expertise (#expertise): 6 Cards Stacked (1fr)"]
+    MExp --> MProj["Projects (#projects): 4 Cards Stacked (1fr) with Type Badges"]
+    MProj --> MCareerTL["Career (#career): 9-Role Vertical Timeline (1fr)"]
+    MCareerTL --> MCareerSide["Credentials Sidebar Stacked: Education, Certs, Training, Languages"]
+    MCareerSide --> MContact["Contact (#contact): Invitation + Full-Width Action Links"]
+    MContact --> MFooter["Footer: Stacked Brand, Links & EN/ES/FR"]

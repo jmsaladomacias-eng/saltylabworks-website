@@ -1,0 +1,12 @@
+---
+import type { Locale } from '../data/content';
+interface Props { locale: Locale; nav: Record<string, string>; footer: string; footerNavLabel: string; }
+const { locale, nav, footer, footerNavLabel } = Astro.props;
+const paths = { en: '/', es: '/es/', fr: '/fr/' };
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="brand" href={paths[locale]}>SaltyLabWorks<span aria-hidden="true">.</span></a><p>José Manuel Salado Macías</p><p class="footer-note">{footer}</p></div>
+    <nav class="footer-nav" aria-label={footerNavLabel}><a href="#top">{nav.home}</a><a href="#career">{nav.career}</a><a href="#contact">{nav.contact}</a><a href="https://www.linkedin.com/in/jose-manuel-salado-macias">LinkedIn</a></nav>
+  </div>
+</footer>
