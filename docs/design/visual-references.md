@@ -13,10 +13,10 @@ SaltyLabWorks adopts **Executive Minimal + subtle Modern Tech**:
 
 ---
 
-## 2. Patterns Adapted from Zeus Castillo Reference (`references/zeus-castillo/`)
+## 2. Established Layout Patterns
 
-From the source-based audit of `zeuscastillo.com`:
-- **Adapted (Layout & Structure):**
+The following generic layout and structure patterns are adopted as independent design decisions:
+- **Applied (Layout & Structure):**
   - `1080px` max-width container with generous section padding and alternating neutral/white bands.
   - Sticky translucent top bar with section anchors and persistent `EN / ES / FR` language controls.
   - Two-column Hero pairing a clear positioning statement and primary CTA with a structured credibility `aside`.
@@ -27,8 +27,8 @@ From the source-based audit of `zeuscastillo.com`:
 
 ## 3. Intentional Divergences (What Not to Copy)
 
-- **Colour & Brand Identity:** Replace `zeuscastillo.com`'s warm `#F5F5F7` + brass/gold (`#D4AF37`) palette with SaltyLabWorks' cool slate (`#F7F8FA`) + cobalt blue (`#1D4ED8` / `#1E40AF`) system. Never copy copywriting, images, or personal branding.
-- **Static Multilingual Routes vs. Client-Side JS:** Unlike the reference's inline JS dictionary injection (which leaves raw HTML slots empty), SaltyLabWorks will render **static localized HTML per language** (`/`, `/es/`, `/fr/`) for SEO, accessibility, and zero-JS baseline rendering.
+- **Colour & Brand Identity:** SaltyLabWorks uses its own cool slate (`#F7F8FA`) + cobalt blue (`#1D4ED8` / `#1E40AF`) system. Never copy third-party copywriting, images, or personal branding.
+- **Static Multilingual Routes:** SaltyLabWorks renders **static localized HTML per language** (`/`, `/es/`, `/fr/`) for SEO, accessibility, and zero-JS baseline rendering.
 - **Portfolio Framing vs. Consulting Services:** Replace commercial "Services" framing with **Expertise / Capabilities** so SaltyLabWorks accurately reflects a senior portfolio with implicit future advisory positioning, without implying an active consulting firm.
 - **Project Categorization:** Explicitly separate **Enterprise Experience** from **Personal / Homelab** projects via clear visual badges.
 - **Mobile Navigation:** Provide an accessible mobile menu toggle rather than hiding section navigation below `820px`.

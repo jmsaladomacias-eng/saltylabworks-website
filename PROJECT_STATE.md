@@ -21,7 +21,7 @@ Brand (`SaltyLabWorks`), domain (`saltylabworks.com`), hybrid brand/personal ide
 
 ## Current status
 
-- **Completed:** Independent repository (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), living Mermaid diagrams (`docs/diagrams/*.mmd`), reference audit (`references/zeus-castillo/`), Phase 1 content inventory (`docs/content/content-inventory.md`), Phase 2 deliverables (`docs/design/design-system.md`, `components.md`, `visual-references.md`, `information-architecture.md`, `wireframes.md`, `wireframes-desktop.mmd`, `wireframes-mobile.mmd`, `docs/content/content-mapping.md`, updated `docs/diagrams/information-architecture.mmd`), Phase 3 Astro frontend (`src/`, `astro.config.mjs`, `package.json`), and Phase 4A Playwright QA suite (`playwright.config.ts`, `tests/portfolio.spec.ts`, `@playwright/test` devDependency).
+- **Completed:** Independent repository (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), living Mermaid diagrams (`docs/diagrams/*.mmd`), Phase 1 content inventory (`docs/content/content-inventory.md`), Phase 2 deliverables (`docs/design/design-system.md`, `components.md`, `visual-references.md`, `information-architecture.md`, `wireframes.md`, `wireframes-desktop.mmd`, `wireframes-mobile.mmd`, `docs/content/content-mapping.md`, updated `docs/diagrams/information-architecture.mmd`), Phase 3 Astro frontend (`src/`, `astro.config.mjs`, `package.json`), and Phase 4A Playwright QA suite (`playwright.config.ts`, `tests/portfolio.spec.ts`, `@playwright/test` devDependency).
 - **Pending:** Detailed visual inspection and additional responsive optimization remain deferred. GitHub Actions/CI is not claimed because it has not been verified.
 - **Blockers:** None for the production launch. Local validation is recorded as Astro build PASS, 34/34 Playwright tests PASS, and `git diff --check` PASS. A post-deployment accessibility incident from multiple Spanish network connections resumed without intervention; its cause remains unconfirmed and should be monitored for recurrence.
 
@@ -38,9 +38,8 @@ After launch, access failed from multiple Spanish network connections with timeo
 - **Task 0 — Project Initialization and Lightweight Multi-Agent Governance:**
   - Created `/home/developer/Projects/portfolio/saltylabworks-website` and initialized independent Git repository on branch `main` (`ed2b260`).
   - Created governance, planning, workflow, deployment, reset, and reference documentation plus `.gitignore`, `.env.example`, and empty `public/`, `src/`, `tests/` directories.
-- **Task 1A — Import and Review Design Reference (`zeuscastillo.com`):**
-  - Reviewed all four source-based reconnaissance reports (`audit.md`, `design-tokens.md`, `page-structure.md`, `technologies.md`) in `references/zeus-castillo/`.
-  - Updated `references/zeus-castillo/README.md` and synthesized IA, design tokens, responsive behavior, and candidate patterns (`3320b03`).
+- **Task 1A — Import and Review Design Reference:**
+  - Reviewed third-party reference material (since removed from the public repository) and synthesized IA, design tokens, responsive behavior, and candidate patterns (`3320b03`).
 - **Task 1B & 1B.1 — Git Consolidation, Living Diagrams, C4 Review & Content Discovery Preparation:**
   - Created and syntax-validated five living Mermaid diagrams in `docs/diagrams/` (`information-architecture.mmd`, `c4-context.mmd`, `c4-container.mmd`, `deployment.mmd`, `project-roadmap.mmd`), added Section 5 policy to `AGENTS.md`, and committed (`8cb8322`).
 - **Task 1C & 1D — Professional Content Discovery & Positioning:**
@@ -72,8 +71,8 @@ After launch, access failed from multiple Spanish network connections with timeo
   - Implemented the responsive, accessible, zero-backend design-system foundation from `docs/design/`.
   - Used verified content only and kept unresolved publication details out of public-facing claims.
   - **Acceptance verified:** all three routes build as static HTML; core sections, metadata, shared structure, responsive behavior, accessibility baseline, and content restrictions are implemented.
-- **Design Revision — Stronger Zeus Castillo Visual Reference Alignment:**
-  - Reworked spacing, typography scale, hero treatment, rounded card geometry, pill CTAs, sticky navigation proportions, and responsive section rhythm using the existing source-based reference audit.
+- **Design Revision — Stronger Visual Reference Alignment:**
+  - Reworked spacing, typography scale, hero treatment, rounded card geometry, pill CTAs, sticky navigation proportions, and responsive section rhythm.
   - Preserved SaltyLabWorks cobalt accents, approved information architecture, localized static HTML, and Enterprise Experience vs. Personal / Homelab separation.
   - **Status: Implemented; rendered-browser visual comparison remains outstanding.**
 - **Task 3C — Editorial Visual Refinement:**
@@ -110,7 +109,6 @@ The automated rendered browser suite passes all 34 tests. Detailed visual inspec
 
 ## Open issues
 
-- Reference audit reports in `references/zeus-castillo/` are source-based only (no Chromium/Playwright rendered screenshots or live DOM verification).
 - Remaining `NEEDS CONFIRMATION` items in `docs/content/content-inventory.md`: Immich on Kubernetes personal project details (not currently public), relative depth across Cloud/K8s/Terraform tools, anonymized enterprise pattern selection, Telco cert years (if desired), and portrait photo. Public contact is resolved as LinkedIn only.
 - Detailed deployment automation settings and remaining content confirmations are not fully documented; production hosting itself is active.
 

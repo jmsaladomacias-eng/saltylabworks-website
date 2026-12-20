@@ -11,7 +11,7 @@ Repository for **SaltyLabWorks** (`saltylabworks.com`), a multilingual static pr
 - `DECISIONS.md` — Approved architectural/product decisions, proposals, and open questions.
 - `PROJECT_STATE.md` — Operational source of truth for current progress and agent handover.
 - `docs/` — Operational guides (`WORKFLOW.md`, `DEPLOYMENT.md`, `PROJECT_RESET.md`).
-- `references/` — Design inspiration notes (see `references/zeus-castillo/README.md`).
+- `references/` — Reserved for private reference material; no third-party material is published.
 - `public/`, `src/`, `tests/` — Website assets, Astro source, and Playwright tests.
 
 ## Current Status

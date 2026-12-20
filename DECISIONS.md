@@ -37,7 +37,6 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 ## 3. Unresolved Questions
 
 - Remaining publication decisions from the content inventory: career narrative wording and any future verified selection of production vs. personal/homelab projects for publication.
-- Availability of the four existing `zeuscastillo.com` audit reports to import into `references/zeus-castillo/`.
 - Detailed visual inspection and additional responsive optimization remain deferred.
 
 ## 4. Target Technical Configuration — Pending or Unverified
