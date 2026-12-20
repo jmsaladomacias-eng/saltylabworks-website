@@ -26,7 +26,7 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 - **Static Site Generator:** Astro with static output, validated in Task 3A for the approved static, multilingual, SEO-friendly, accessible, Cloudflare-compatible architecture.
 - **Lifecycle governance:** The initial build uses Phases 4 and 5 for QA and launch; after launch, changes follow the documented Continuous Operation & Improvement lifecycle in `docs/WORKFLOW.md`.
 - **Review and release principles:** Feature branches, Pull Requests, appropriate validation, explicit approval, preview inspection, production verification, and rollback documentation are approved workflow principles. No direct unreviewed production changes are permitted.
-- **GitHub Publication:** The repository is public at `https://github.com/jmsaladomacias-eng/saltylabworks-website`; `main` is the production branch. Latest published commit is `96fa71226d8682683ad3a1dadb2d969936ebc2cf` (`docs: prepare public GitHub publication`).
+- **GitHub Publication:** The repository is public at `https://github.com/jmsaladomacias-eng/saltylabworks-website`; `main` is the production branch. Latest published commit is `c90de4f` (`docs: remove third-party design reference material`).
 - **Hosting decision:** Do not migrate to OCI or another hosting provider at this stage. A VM with a reserved public IP remains a possible future alternative, not the current architecture.
 
 ## 2. Proposals (Pending Explicit User Approval)
@@ -42,8 +42,9 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 ## 4. Target Technical Configuration — Pending or Unverified
 
 - `main` as the production branch and feature branches for changes.
-- GitHub Actions or equivalent GitHub CI for build and test execution.
+- GitHub Actions CI for build and test execution (verify-only; workflow `.github/workflows/ci.yml` implemented locally on `feature/github-actions-ci`, pending commit, Pull Request, remote verification, and merge).
 - Cloudflare Pages Pull Request previews and production deployment after approved merge.
 - Automatic production deployment on approved merge to `main`.
+- **CI scope:** GitHub Actions is verify-only — it must never deploy. Cloudflare Pages remains the sole deployment mechanism.
 
-These workflow capabilities remain target/unverified configuration. The production Cloudflare Pages deployment itself is active; do not infer that GitHub Actions or CI is configured without repository evidence.
+The GitHub Actions CI workflow has been implemented locally but has not yet been executed remotely. Branch protection, required checks, and Cloudflare Pages Pull Request previews remain unverified. Automatic production deployment from `main` through Cloudflare Pages is active. GitHub Actions is strictly verify-only and does not deploy.
