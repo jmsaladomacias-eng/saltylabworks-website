@@ -76,7 +76,13 @@ After the Phase 5 launch, the project enters a repeatable operating mode rather 
 
 **Backlog → Prioritization → Planning → Development → Validation → Pull Request → Preview → Approval → Production deployment → Verification → Rollback if required.**
 
-The target model uses feature branches, Pull Requests, GitHub CI, Cloudflare Pull Request previews, explicit approval, and automatic production deployment after an approved merge to `main`. These technical capabilities are proposed target configuration and are not currently active.
+The target model uses feature branches, Pull Requests, GitHub CI, Cloudflare Pull Request previews, explicit approval, and automatic production deployment after an approved merge to `main`. A verify-only CI workflow (`.github/workflows/ci.yml`) is implemented locally on branch `feature/github-actions-ci` and pending commit, Pull Request, remote verification, and merge; branch protection, required checks, and PR previews are not yet verified. Cloudflare Pages production deployment from main is already active; GitHub Actions does not deploy.
+
+### Task R1 — Verify-only CI (in progress)
+
+- **Implemented locally:** PR-triggered workflow (Node.js `26.15.0`) running `npm ci`, Playwright Chromium install, `npm test` (build + 34 tests), and `npm audit --audit-level=high`. No deployment steps.
+- **Local validation:** `npm ci` PASS, `npm test` 34/34 PASS, `npm audit --audit-level=high` PASS; four moderate vulnerabilities remain identified with no forced updates.
+- **Pending:** commit, branch publication, Pull Request, first remote GitHub Actions run, and merge into `main`. CI is not active until a remote run passes.
 
 ## Phase 4 — QA and Testing
 
