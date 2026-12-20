@@ -1,15 +1,14 @@
 %% Deployment Architecture — SaltyLabWorks Website
-%% Status: Local Git repository initialized.
-%% Remote GitHub, CI/CD pipeline, Cloudflare Pages/Workers, and DNS cutover are PROPOSED / NOT IMPLEMENTED.
+%% Status: Production architecture as of 2026-12-20.
 
 flowchart LR
-    Dev["Developer / AI Agents\n(Local Git on main)\n[Implemented]"]
-    Repo["GitHub Remote Repository\n[Approved Direction / Not Created]"]
-    Pipeline["Static Build Pipeline\n(Node.js LTS + Astro)\n[Local build implemented; CI proposed]"]
-    CF["Cloudflare Static Hosting\n(Pages or Workers Static Assets)\n[Approved Direction / Unresolved Target]"]
-    Domain["saltylabworks.com\n(Cloudflare DNS + HTTPS)\n[Approved Domain / Not Configured]"]
+    Repo["GitHub public repository\nmain (production branch)"]
+    Build["Cloudflare Pages build\nnpm run build\nAstro → dist/"]
+    CF["Cloudflare Pages\nStatic edge hosting"]
+    DNS["Cloudflare DNS + SSL\napex and www"]
+    Visitor["Visitor"]
 
-    Dev -.->|"git push (Proposed)"| Repo
-    Repo -.->|"Webhook / Build Trigger (Proposed)"| Pipeline
-    Pipeline -.->|"Publish static dist/ artifacts (Proposed)"| CF
-    CF -.->|"Routes public traffic (Proposed)"| Domain
+    Repo -->|"Production source / deployment commit"| Build
+    Build -->|"Publish static artifacts"| CF
+    Visitor --> DNS
+    DNS -->|"Edge routing"| CF

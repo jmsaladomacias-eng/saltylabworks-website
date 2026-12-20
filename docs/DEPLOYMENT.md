@@ -1,30 +1,36 @@
 # DEPLOYMENT.md
 
-## Intended Architecture
+## Production Architecture
 
-`GitHub → Cloudflare → saltylabworks.com`
+`GitHub main → Cloudflare Pages build → Cloudflare DNS/edge → saltylabworks.com`
 
-## Planned Approach (Not Yet Configured)
-
-- **Source of truth:** Version-controlled static website repository hosted on GitHub.
-- **Hosting / Edge delivery:** Cloudflare static hosting (e.g., Cloudflare Pages or Cloudflare Workers Static Assets, to be finalized prior to Phase 5) connected to GitHub for automated builds/deployments.
-- **Domain:** `saltylabworks.com` routed and served over HTTPS via Cloudflare.
-- **Runtime scope:** Purely static assets (`HTML`, `CSS`, `JS`, media). No backend servers, databases, CMS, authentication, or Kubernetes infrastructure.
+ - **Source:** Public repository `https://github.com/jmsaladomacias-eng/saltylabworks-website`, production branch `main`.
+ - **Build/hosting:** Cloudflare Pages project `saltylabworks-website`; framework Astro; build command `npm run build`; output directory `dist`; root directory repository root; no environment variables required.
+ - **Domains:** `saltylabworks.com`, `www.saltylabworks.com`, and the Pages URL `saltylabworks-website.pages.dev`; SSL is enabled.
+ - **DNS:** Cloudflare manages DNS. Apex and `www` use proxied CNAME records to the Pages hostname. Existing MX and TXT records are preserved.
+ - **Runtime scope:** Purely static assets (`HTML`, `CSS`, `JS`, media); no backend, database, CMS, authentication, Worker, or Kubernetes infrastructure.
 
 ## Target Git and Deployment Lifecycle
 
-The following is the intended target configuration, not verified implementation:
+The current operational process is:
 
 - `main` is the production branch.
 - Feature branches contain isolated changes.
 - Pull Requests are the integration, review, and approval mechanism.
-- GitHub Actions, or an equivalent GitHub CI mechanism, runs the build and tests.
-- Cloudflare Pages, or the selected Cloudflare static-hosting option, provides preview deployments for Pull Requests.
-- Production deployment occurs only after explicit approval and merge to `main`.
+- Cloudflare Pages builds the production source from `main` using `npm run build` and publishes `dist/`.
+- GitHub Actions or CI is not documented as configured without repository verification.
 - No direct, unreviewed changes are made to production.
 - No permanent staging infrastructure is required initially; Pull Request previews are the intended pre-production inspection environment.
 
-The repository currently has no verified GitHub remote, CI workflow, Cloudflare project, preview deployment, production connection, or DNS cutover. These capabilities remain pending and require explicit authorization before configuration.
+The latest successful production deployment is `6e951f08-514f-4905-b48e-55925a84f741`, from commit `96fa712` (`docs: prepare public GitHub publication`) on 19 December 2026. Final owner verification/launch confirmation was recorded on 20 December 2026. The build generated `/index.html`, `/es/index.html`, and `/fr/index.html`.
+
+## Verification
+
+Check all three production URLs and routes, inspect response status/TLS, and confirm the deployment commit in Cloudflare Pages. For an accessibility incident, compare the custom domain with the Pages URL, test DNS resolution from more than one network, test IPv4/IPv6 and HTTPS separately, and use an independent fetcher such as Cloudflare URL Scanner. A failed build/deployment is indicated by failed Pages logs or missing assets; DNS/TLS issues by resolution or certificate failures; network-path filtering by healthy Pages status and independent successful retrieval while one ISP/path times out or shows a block notice. Do not infer the exact ISP, blocklist entry, or permanence without independent evidence.
+
+## Accessibility observation
+
+After deployment, several Spanish network connections experienced timeouts, QUIC errors, and a judicial blocking notice; access worked through a VPN outside Spain and later resumed in Spain without changes. This remains a suspected collateral IP-blocking/network-path incident involving shared Cloudflare infrastructure, not a confirmed outage or security incident. Monitor for recurrence.
 
 ## Verification and Rollback
 
@@ -32,4 +38,4 @@ After a production deployment, verify the live EN/ES/FR routes, key navigation, 
 
 ## Current Status
 
-Deployment is **not configured or active**. No GitHub remote, Cloudflare project, build pipeline, or DNS cutover has been created yet. Do not configure or deploy without explicit user authorization.
+Production deployment is **active**. No secrets, tokens, credentials, or account-sensitive configuration are recorded here.

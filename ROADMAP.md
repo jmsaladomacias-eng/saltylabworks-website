@@ -9,7 +9,7 @@
 | 2 | Information architecture and UX/UI | Complete |
 | 3 | Technology selection and frontend development | Complete |
 | 4 | QA and testing | In progress |
-| 5 | Cloudflare deployment and launch | Pending |
+| 5 | Cloudflare deployment and launch | Complete |
 
 ## Phase Notes
 
@@ -19,7 +19,7 @@
 - **Phase 3 (Technology selection and frontend development):** **Complete.** Tasks 3A–3D are implemented and approved from source, CSS, and production-build validation. Rendered browser QA is explicitly deferred to Phase 4.
 - **Phase 4 (QA and testing):** **Current.** Automated validation is complete: build PASS and 34/34 Playwright tests PASS across 1440px, 1024px, 768px, 640px, 561px, 390px, and 320px. Detailed visual inspection and additional responsive optimization are accepted owner deferrals for the post-launch backlog.
 
-- **Publication preparation:** The owner approved a public GitHub repository named `saltylabworks-website`. The local initial commit is `cac4dea` (`feat: launch multilingual SaltyLabWorks portfolio foundation`), and the working tree was clean after that commit. Public repository creation is the next pending action; GitHub remote configuration, initial push, CI/CD, and Cloudflare deployment have not occurred.
+- **Production launch:** Complete. The public GitHub repository, Cloudflare Pages project, Cloudflare-managed domain, SSL, and production deployment are active. Deployment `6e951f08-514f-4905-b48e-55925a84f741` succeeded from commit `96fa712` on `main`. Detailed visual inspection remains deferred.
 
 ## Task 3A — Initialize SaltyLabWorks Development Environment
 
@@ -72,7 +72,7 @@ Final validation was confirmed from the owner’s normal VS Code terminal. No ap
 
 ## Continuous Operation & Improvement — Post-Launch Mode
 
-After Phase 5 launch, the project enters a repeatable operating mode rather than ending. Each change moves through:
+After the Phase 5 launch, the project enters a repeatable operating mode rather than ending. Each change moves through:
 
 **Backlog → Prioritization → Planning → Development → Validation → Pull Request → Preview → Approval → Production deployment → Verification → Rollback if required.**
 

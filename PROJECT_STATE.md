@@ -16,17 +16,22 @@ Brand (`SaltyLabWorks`), domain (`saltylabworks.com`), hybrid brand/personal ide
 - **Phase 1 (Discovery and content):** **Complete** (`d7bd438`; outstanding `NEEDS CONFIRMATION` publication details tracked as open items).
 - **Phase 2 (Information architecture and UX/UI):** **Complete** (Tasks 2A design system, 2B IA/content mapping, and 2C desktop/mobile wireframes complete; remaining owner decisions are tracked separately).
 - **Phase 3 (Technology selection and frontend development):** **Complete** (Tasks 3A–3D implemented and approved from source, CSS, and production-build validation).
-- **Phase 4 (QA and testing):** **Current** (automated QA is complete; detailed visual inspection and additional responsive optimization are explicitly deferred by the owner until after initial publication).
+- **Phase 4 (QA and testing):** **Current** (automated QA is complete; detailed visual inspection and additional responsive optimization remain explicitly deferred).
+- **Phase 5 (Cloudflare deployment and launch):** **Complete** (Cloudflare deployment succeeded on 19 December 2026; final owner verification/launch confirmation was recorded on 20 December 2026).
 
 ## Current status
 
 - **Completed:** Independent repository (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), living Mermaid diagrams (`docs/diagrams/*.mmd`), reference audit (`references/zeus-castillo/`), Phase 1 content inventory (`docs/content/content-inventory.md`), Phase 2 deliverables (`docs/design/design-system.md`, `components.md`, `visual-references.md`, `information-architecture.md`, `wireframes.md`, `wireframes-desktop.mmd`, `wireframes-mobile.mmd`, `docs/content/content-mapping.md`, updated `docs/diagrams/information-architecture.mmd`), Phase 3 Astro frontend (`src/`, `astro.config.mjs`, `package.json`), and Phase 4A Playwright QA suite (`playwright.config.ts`, `tests/portfolio.spec.ts`, `@playwright/test` devDependency).
-- **Pending:** Public creation of the planned GitHub repository `saltylabworks-website`; GitHub remote, initial push, CI/CD, and Cloudflare deployment remain pending. Detailed visual inspection remains an accepted post-publication deferral.
-- **Blockers:** The public GitHub repository must be created before a remote can be configured or the initial commit pushed. Local validation is recorded as Astro build PASS, 34/34 Playwright tests PASS, and `git diff --check` PASS. Visual QA remains deferred, not completed.
+- **Pending:** Detailed visual inspection and additional responsive optimization remain deferred. GitHub Actions/CI is not claimed because it has not been verified.
+- **Blockers:** None for the production launch. Local validation is recorded as Astro build PASS, 34/34 Playwright tests PASS, and `git diff --check` PASS. A post-deployment accessibility incident from multiple Spanish network connections resumed without intervention; its cause remains unconfirmed and should be monitored for recurrence.
 
 ## Current work
 
-The initial implementation is committed locally as `cac4dea` (`feat: launch multilingual SaltyLabWorks portfolio foundation`); the working tree was clean after that commit. Astro production build and all 34 Playwright tests pass. The owner has approved a public GitHub repository named `saltylabworks-website`; creating that repository is the next pending action. GitHub remote configuration, initial push, CI/CD, and Cloudflare deployment remain pending. Detailed visual inspection and additional responsive optimization remain explicitly deferred, not completed.
+The production source is public at `https://github.com/jmsaladomacias-eng/saltylabworks-website` on `main`. The latest published commit is `96fa71226d8682683ad3a1dadb2d969936ebc2cf` (`docs: prepare public GitHub publication`), deployed successfully to Cloudflare Pages as deployment `6e951f08-514f-4905-b48e-55925a84f741` on 19 December 2026. Final owner verification/launch confirmation was recorded on 20 December 2026. Production URLs are `https://saltylabworks.com`, `https://www.saltylabworks.com`, and `https://saltylabworks-website.pages.dev`. Detailed visual inspection remains explicitly deferred.
+
+### Production accessibility observation
+
+After launch, access failed from multiple Spanish network connections with timeouts, QUIC errors, and a judicial blocking notice observed on a Digi mobile connection. The site loaded through a VPN exit outside Spain and later became accessible from Spain without any deployment, DNS, or code change. During investigation, Cloudflare Pages DNS resolved to `188.114.96.5` and `188.114.97.5`; Cloudflare deployment/domain status remained healthy and Cloudflare URL Scanner retrieved the Pages and apex URLs. This is recorded as a suspected collateral IP-blocking/network-path accessibility incident involving shared Cloudflare infrastructure, not a confirmed Cloudflare outage, security incident, ISP-specific cause, or confirmed blocklist entry. Current status: access has resumed without intervention; monitor for recurrence.
 
 ## Completed work
 
@@ -107,21 +112,21 @@ The automated rendered browser suite passes all 34 tests. Detailed visual inspec
 
 - Reference audit reports in `references/zeus-castillo/` are source-based only (no Chromium/Playwright rendered screenshots or live DOM verification).
 - Remaining `NEEDS CONFIRMATION` items in `docs/content/content-inventory.md`: Immich on Kubernetes personal project details (not currently public), relative depth across Cloud/K8s/Terraform tools, anonymized enterprise pattern selection, Telco cert years (if desired), and portrait photo. Public contact is resolved as LinkedIn only.
-- GitHub remote repository and Cloudflare deployment target details remain unresolved.
+- Detailed deployment automation settings and remaining content confirmations are not fully documented; production hosting itself is active.
 
 ## Immediate next actions
 
-1. Proceed with publication planning; do not block it on the accepted visual-QA deferral.
-2. Track detailed visual inspection and additional responsive optimization in the post-launch backlog.
-3. Resolve remaining publication `NEEDS CONFIRMATION` items before final content QA and deployment planning.
+1. Track detailed visual inspection and additional responsive optimization in the post-launch backlog.
+2. Resolve remaining content `NEEDS CONFIRMATION` items before future content updates.
+3. Monitor production accessibility for recurrence of the suspected network-path filtering incident.
 
 Continuous post-launch operation is governed by the lifecycle documented in `docs/WORKFLOW.md`; GitHub CI, Pull Request previews, Cloudflare deployment automation, and rollback infrastructure remain unimplemented target capabilities.
 
 ## Last handover
 
 - **Last working agent:** OpenAI Codex
-- **Last completed task:** Local initial commit and public GitHub publication preparation (`cac4dea`)
+- **Last completed task:** Public GitHub publication and production launch documentation (`96fa712`)
 - **Git branch:** `main`
-- **Last known commit:** `cac4dea` (`feat: launch multilingual SaltyLabWorks portfolio foundation`)
-- **Outstanding changes:** Intentional uncommitted updates to `DECISIONS.md`, `PROJECT_STATE.md`, and `ROADMAP.md` from this publication-preparation task.
-- **Next recommended action:** Create the public GitHub repository `saltylabworks-website`; only then configure its remote and push `cac4dea`. Keep CI/CD and Cloudflare deployment pending, and retain detailed visual inspection and responsive optimization as post-publication backlog items.
+- **Last known commit:** `96fa712` (`docs: prepare public GitHub publication`)
+- **Outstanding changes:** Eight intentional, uncommitted documentation updates: `DECISIONS.md`, `PROJECT_STATE.md`, `README.md`, `ROADMAP.md`, `docs/DEPLOYMENT.md`, `docs/WORKFLOW.md`, `docs/diagrams/deployment.mmd`, and `docs/diagrams/project-roadmap.mmd`. No commit or push has occurred for these updates.
+- **Next recommended action:** Perform the deferred detailed visual inspection and responsive optimization when prioritized. Continue monitoring production accessibility. Do not treat CI/CD as configured without verification.

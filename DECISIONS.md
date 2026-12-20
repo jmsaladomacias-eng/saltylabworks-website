@@ -11,7 +11,8 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 - **Secondary Languages:** Spanish and French.
 - **Initial Visibility:** Professional portfolio (not an actively marketed consulting business; no fabricated team, clients, or testimonials).
 - **Architectural Direction:** Simple static website; no backend, database, authentication, CMS, CRM, e-commerce, or Kubernetes in the initial release.
-- **Hosting & Deployment Direction:** GitHub → Cloudflare → `saltylabworks.com`.
+- **Hosting & Deployment:** Cloudflare Pages is the current static hosting provider. The public GitHub repository's `main` branch is the production source, built with Astro and published by Cloudflare Pages at `saltylabworks.com`.
+- **Domain and DNS:** Cloudflare manages registration/DNS for `saltylabworks.com`; apex and `www` point to the Pages project through proxied CNAME records. Existing MX and TXT records are preserved.
 - **Development Governance:** Interchangeable multi-agent development (Google Anti-gravity, OpenAI Codex, Anthropic Claude Code) sharing one repository and one source of truth (`AGENTS.md` + project docs).
 - **Approved Public Employers (Career Timeline):** INSERM, Orange, Schneider Electric, Nokia, and Oracle (consistent with public LinkedIn profile).
 - **Commercial Metrics (`NOT FOR PUBLICATION`):** CV pipeline (`€5M+` annual complex opportunity pipeline) and lead-generation (`~30%` qualified leads increase) figures must not be published on the website or replaced with equivalent revenue/pipeline/conversion claims; retained in internal inventory only as `NOT FOR PUBLICATION — Owner decision`.
@@ -25,7 +26,8 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 - **Static Site Generator:** Astro with static output, validated in Task 3A for the approved static, multilingual, SEO-friendly, accessible, Cloudflare-compatible architecture.
 - **Lifecycle governance:** The initial build uses Phases 4 and 5 for QA and launch; after launch, changes follow the documented Continuous Operation & Improvement lifecycle in `docs/WORKFLOW.md`.
 - **Review and release principles:** Feature branches, Pull Requests, appropriate validation, explicit approval, preview inspection, production verification, and rollback documentation are approved workflow principles. No direct unreviewed production changes are permitted.
-- **GitHub Publication:** The owner approved a **public** GitHub repository planned as `saltylabworks-website`. The repository has not yet been created; remote configuration, initial push, CI/CD, and Cloudflare deployment remain pending.
+- **GitHub Publication:** The repository is public at `https://github.com/jmsaladomacias-eng/saltylabworks-website`; `main` is the production branch. Latest published commit is `96fa71226d8682683ad3a1dadb2d969936ebc2cf` (`docs: prepare public GitHub publication`).
+- **Hosting decision:** Do not migrate to OCI or another hosting provider at this stage. A VM with a reserved public IP remains a possible future alternative, not the current architecture.
 
 ## 2. Proposals (Pending Explicit User Approval)
 
@@ -36,13 +38,13 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 
 - Remaining publication decisions from the content inventory: career narrative wording and any future verified selection of production vs. personal/homelab projects for publication.
 - Availability of the four existing `zeuscastillo.com` audit reports to import into `references/zeus-castillo/`.
-- Public GitHub repository creation for `saltylabworks-website`; subsequent remote configuration, initial push, CI/CD, and Cloudflare deployment configuration details (Cloudflare Pages / Workers Static Assets, DNS cutover timing).
+- Detailed visual inspection and additional responsive optimization remain deferred.
 
-## 4. Target Technical Configuration — Pending Implementation
+## 4. Target Technical Configuration — Pending or Unverified
 
 - `main` as the production branch and feature branches for changes.
 - GitHub Actions or equivalent GitHub CI for build and test execution.
-- Cloudflare Pages or the selected Cloudflare static-hosting service for Pull Request previews and production deployment after approved merge.
+- Cloudflare Pages Pull Request previews and production deployment after approved merge.
 - Automatic production deployment on approved merge to `main`.
 
-These are target capabilities, not verified implementation. GitHub connectivity, CI, Cloudflare resources, preview deployments, and production automation are not currently active.
+These workflow capabilities remain target/unverified configuration. The production Cloudflare Pages deployment itself is active; do not infer that GitHub Actions or CI is configured without repository evidence.

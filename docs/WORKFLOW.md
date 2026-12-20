@@ -37,7 +37,7 @@ When switching between agents (Google Anti-gravity, OpenAI Codex, Anthropic Clau
 
 ### Mode A — Initial Build & Launch
 
-The initial release follows the existing project phases: discovery and design, frontend implementation, **Phase 4 QA & Testing**, and **Phase 5 Cloudflare Deployment & Launch**. Phases 0–3 are complete; the project is currently in Phase 4. Deployment and external integrations remain unconfigured until explicitly authorized.
+The initial release follows the existing project phases: discovery and design, frontend implementation, **Phase 4 QA & Testing**, and **Phase 5 Cloudflare Deployment & Launch**. Phases 0–3 are complete, Phase 5 is complete, and Phase 4 remains open only for deferred visual inspection and responsive optimization. Production hosting is active; external workflow integrations such as CI must be verified before being described as configured.
 
 ### Mode B — Continuous Operation & Improvement
 

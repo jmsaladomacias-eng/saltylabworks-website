@@ -16,4 +16,4 @@ Repository for **SaltyLabWorks** (`saltylabworks.com`), a multilingual static pr
 
 ## Current Status
 
-Phase 4 (QA and testing) is the current phase. The multilingual Astro site is build-validated and the 34-test Playwright suite passes across the documented viewport set. Detailed visual inspection is an accepted owner deferral for the post-launch backlog. Phase 5 deployment to GitHub and Cloudflare remains pending. See `PROJECT_STATE.md` and `ROADMAP.md` for details.
+SaltyLabWorks is publicly deployed. The public source repository is [`jmsaladomacias-eng/saltylabworks-website`](https://github.com/jmsaladomacias-eng/saltylabworks-website), and the production site is [`saltylabworks.com`](https://saltylabworks.com). Cloudflare Pages builds the Astro static site from `main` with `npm run build` and publishes `dist/`; the `www` and `pages.dev` URLs are also available. Detailed visual inspection remains deferred, while automated build and browser QA are complete. See [`PROJECT_STATE.md`](./PROJECT_STATE.md), [`ROADMAP.md`](./ROADMAP.md), and [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) for operational details.
