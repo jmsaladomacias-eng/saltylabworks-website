@@ -42,9 +42,9 @@ This file separates **approved decisions**, **proposals**, and **unresolved ques
 ## 4. Target Technical Configuration — Pending or Unverified
 
 - `main` as the production branch and feature branches for changes.
-- GitHub Actions CI for build and test execution (verify-only; workflow `.github/workflows/ci.yml` implemented locally on `feature/github-actions-ci`, pending commit, Pull Request, remote verification, and merge).
+- GitHub Actions CI for build and test execution (verify-only; workflow `.github/workflows/ci.yml` present on `main`, merged via PR #1, `3beec6b`; remote execution, branch protection, and required checks remain unverified).
 - Cloudflare Pages Pull Request previews and production deployment after approved merge.
 - Automatic production deployment on approved merge to `main`.
 - **CI scope:** GitHub Actions is verify-only — it must never deploy. Cloudflare Pages remains the sole deployment mechanism.
 
-The GitHub Actions CI workflow has been implemented locally but has not yet been executed remotely. Branch protection, required checks, and Cloudflare Pages Pull Request previews remain unverified. Automatic production deployment from `main` through Cloudflare Pages is active. GitHub Actions is strictly verify-only and does not deploy.
+The GitHub Actions CI workflow is merged on `main` (PR #1, `3beec6b`) but its remote execution has not been independently verified in this milestone. Branch protection, required checks, and Cloudflare Pages Pull Request previews remain unverified. Automatic production deployment from `main` through Cloudflare Pages is active; production deployment following `3beec6b` is not independently confirmed here. GitHub Actions is strictly verify-only and does not deploy.

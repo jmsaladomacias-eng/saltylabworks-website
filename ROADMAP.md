@@ -76,13 +76,13 @@ After the Phase 5 launch, the project enters a repeatable operating mode rather 
 
 **Backlog → Prioritization → Planning → Development → Validation → Pull Request → Preview → Approval → Production deployment → Verification → Rollback if required.**
 
-The target model uses feature branches, Pull Requests, GitHub CI, Cloudflare Pull Request previews, explicit approval, and automatic production deployment after an approved merge to `main`. A verify-only CI workflow (`.github/workflows/ci.yml`) is implemented locally on branch `feature/github-actions-ci` and pending commit, Pull Request, remote verification, and merge; branch protection, required checks, and PR previews are not yet verified. Cloudflare Pages production deployment from main is already active; GitHub Actions does not deploy.
+The target model uses feature branches, Pull Requests, GitHub CI, Cloudflare Pull Request previews, explicit approval, and automatic production deployment after an approved merge to `main`. The verify-only CI workflow (`.github/workflows/ci.yml`) is present on `main` (merged via PR #1, `3beec6b`); remote execution, branch protection, required checks, and PR previews are not independently verified in this milestone. Cloudflare Pages production deployment from main is already active; GitHub Actions does not deploy.
 
 ### Task R1 — Verify-only CI (in progress)
 
-- **Implemented locally:** PR-triggered workflow (Node.js `26.15.0`) running `npm ci`, Playwright Chromium install, `npm test` (build + 34 tests), and `npm audit --audit-level=high`. No deployment steps.
-- **Local validation:** `npm ci` PASS, `npm test` 34/34 PASS, `npm audit --audit-level=high` PASS; four moderate vulnerabilities remain identified with no forced updates.
-- **Pending:** commit, branch publication, Pull Request, first remote GitHub Actions run, and merge into `main`. CI is not active until a remote run passes.
+- **Implemented and merged:** PR-triggered workflow on `main` (PR #1, `3beec6b`; Node.js `26.15.0`) running `npm ci`, Playwright Chromium install, `npm test` (build + 34 tests), and `npm audit --audit-level=high`. No deployment steps; GitHub Actions is verify-only.
+- **Historical local validation:** `npm ci` PASS, `npm test` 34/34 PASS, `npm audit --audit-level=high` PASS; four moderate vulnerabilities remain identified with no forced updates.
+- **Pending:** verification of remote GitHub Actions execution, branch protection, and required checks. CI is not claimed as enforced until a remote run is confirmed.
 
 ## Phase 4 — QA and Testing
 

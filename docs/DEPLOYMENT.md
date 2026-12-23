@@ -18,7 +18,7 @@ The current operational process is:
 - Feature branches contain isolated changes.
 - Pull Requests are the integration, review, and approval mechanism.
 - Cloudflare Pages builds the production source from `main` using `npm run build` and publishes `dist/`.
-- A verify-only GitHub Actions workflow (`.github/workflows/ci.yml`, PRs to `main`: `npm ci`, Playwright Chromium install, `npm test`, `npm audit --audit-level=high`) is authored locally on `feature/github-actions-ci` and uncommitted. It contains no deployment steps and has not been executed remotely. Cloudflare Pages remains the sole deployment mechanism.
+- A verify-only GitHub Actions workflow (`.github/workflows/ci.yml`, PRs to `main`: `npm ci`, Playwright Chromium install, `npm test`, `npm audit --audit-level=high`) is present on `main` (merged via PR #1, `3beec6b`). It contains no deployment steps and its remote execution has not been independently verified in this milestone. Cloudflare Pages remains the sole deployment mechanism.
 - No direct, unreviewed changes are made to production.
 - No permanent staging infrastructure is required initially; Pull Request previews are the intended pre-production inspection environment.
 

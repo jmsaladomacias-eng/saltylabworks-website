@@ -22,7 +22,7 @@ Brand (`SaltyLabWorks`), domain (`saltylabworks.com`), hybrid brand/personal ide
 ## Current status
 
 - **Completed:** Independent repository (`main`), governance docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), core docs (`README.md`, `PROJECT_BRIEF.md`, `ROADMAP.md`, `DECISIONS.md`, `PROJECT_STATE.md`), operational docs (`docs/WORKFLOW.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_RESET.md`), living Mermaid diagrams (`docs/diagrams/*.mmd`), Phase 1 content inventory (`docs/content/content-inventory.md`), Phase 2 deliverables (`docs/design/design-system.md`, `components.md`, `visual-references.md`, `information-architecture.md`, `wireframes.md`, `wireframes-desktop.mmd`, `wireframes-mobile.mmd`, `docs/content/content-mapping.md`, updated `docs/diagrams/information-architecture.mmd`), Phase 3 Astro frontend (`src/`, `astro.config.mjs`, `package.json`), and Phase 4A Playwright QA suite (`playwright.config.ts`, `tests/portfolio.spec.ts`, `@playwright/test` devDependency).
-- **Pending:** Detailed visual inspection and additional responsive optimization remain deferred. A verify-only GitHub Actions CI workflow (`.github/workflows/ci.yml`) is implemented locally on `feature/github-actions-ci` and validated locally, but it is uncommitted and has never been executed remotely; CI is not claimed as active.
+- **Pending:** Detailed visual inspection and additional responsive optimization remain deferred. The verify-only GitHub Actions CI workflow (`.github/workflows/ci.yml`) is present on `main` (merged via PR #1, `3beec6b`); its remote execution, branch protection, and required checks are not independently verified in this milestone, so CI is not claimed as enforced.
 - **Blockers:** None for the production launch. Local validation is recorded as Astro build PASS, 34/34 Playwright tests PASS, and `git diff --check` PASS. A post-deployment accessibility incident from multiple Spanish network connections resumed without intervention; its cause remains unconfirmed and should be monitored for recurrence.
 
 ## Current work
@@ -105,7 +105,7 @@ After launch, access failed from multiple Spanish network connections with timeo
 - **Task R1 — Verify-only CI (local implementation; remote verification pending):**
   - Added `.github/workflows/ci.yml` on branch `feature/github-actions-ci` (base `c90de4f`): triggers on Pull Requests targeting `main`; GitHub Actions with Node.js `26.15.0`; runs `npm ci`, Playwright Chromium install, `npm test` (build + 34 Playwright tests), and `npm audit --audit-level=high`. No deployment steps; Cloudflare Pages remains the sole deployment mechanism.
   - **Local validation:** `npm ci` PASS, `npm test` 34/34 PASS, `npm audit --audit-level=high` PASS. Four moderate vulnerabilities remain identified; no forced updates applied and Astro not downgraded.
-  - **Status:** Implementation done locally. Branch commit and publication pending. Pull Request, remote GitHub Actions execution, and merge into `main` pending. Branch protection, required checks, and Cloudflare PR previews are not claimed as active.
+  - **Status:** Implemented and merged into `main` via PR #1 (`3beec6b`). Historical local validation only: `npm ci` PASS, `npm test` 34/34 PASS, `npm audit --audit-level=high` PASS. Remote GitHub Actions execution, branch protection, required checks, and Cloudflare PR previews are not independently verified in this milestone and are not claimed as active.
 
 ## Phase 4 QA backlog
 
@@ -118,19 +118,19 @@ The automated rendered browser suite passes all 34 tests. Detailed visual inspec
 
 ## Immediate next actions
 
-1. Review and approve the R1 workflow (`.github/workflows/ci.yml`) and this documentation update; then commit, publish the branch, and open a Pull Request targeting `main`.
-2. Verify the first remote GitHub Actions run on the Pull Request before merging. Do not treat CI as active until a remote run passes.
+1. Review and approve this M1 documentation reconciliation; then commit, publish the branch, and open a Pull Request targeting `main`.
+2. Verify the remote GitHub Actions execution associated with PR #1 (or another PR targeting `main`) in the Actions run history before treating CI as enforced. The workflow triggers on pull requests only, so no post-merge execution is expected. Do not treat CI as enforced until a remote run is confirmed.
 3. Track detailed visual inspection and additional responsive optimization in the post-launch backlog.
 4. Resolve remaining content `NEEDS CONFIRMATION` items before future content updates.
 5. Monitor production accessibility for recurrence of the suspected network-path filtering incident.
 
-Continuous post-launch operation is governed by the lifecycle documented in `docs/WORKFLOW.md`; GitHub Actions CI has no remote execution yet. Pull Request previews and rollback infrastructure remain unverified target capabilities. Cloudflare Pages production deployment from main is active.
+Continuous post-launch operation is governed by the lifecycle documented in `docs/WORKFLOW.md`. GitHub Actions CI is merged on `main` but its remote execution is not independently verified in this milestone. Pull Request previews and rollback infrastructure remain unverified target capabilities. Cloudflare Pages production deployment from main is active; production deployment following `3beec6b` is not independently confirmed here.
 
 ## Last handover
 
 - **Last working agent:** Muse Code
-- **Last completed task:** R1 verify-only CI documentation update (uncommitted; workflow `.github/workflows/ci.yml` implemented locally on this branch)
-- **Git branch:** `feature/github-actions-ci`
-- **Base commit:** `c90de4f` (`docs: remove third-party design reference material`)
-- **Outstanding changes:** One untracked R1 workflow file (`.github/workflows/ci.yml`) plus uncommitted documentation updates in `PROJECT_STATE.md`, `DECISIONS.md`, `ROADMAP.md`, `docs/DEPLOYMENT.md`, and `docs/WORKFLOW.md`. No commit, push, Pull Request, or remote GitHub Actions execution has occurred.
-- **Next recommended action:** Owner review and approval of the workflow and documentation; then commit, publish the branch, open a Pull Request targeting `main`, and verify the first remote CI run before merging. Do not treat CI, branch protection, required checks, or PR previews as active.
+- **Last completed task:** M1 documentation reconciliation (uncommitted; CI-state wording updates in the five approved files)
+- **Git branch:** `docs/m1-ci-state-reconciliation`
+- **Base commit:** `3beec6b` (Merge pull request #1 from `feature/github-actions-ci`)
+- **Outstanding changes:** Uncommitted documentation updates in `PROJECT_STATE.md`, `DECISIONS.md`, `ROADMAP.md`, `docs/DEPLOYMENT.md`, and `docs/WORKFLOW.md`. No commit, push, Pull Request, remote configuration change, or deployment has occurred.
+- **Next recommended action:** Owner review and approval of this reconciliation; then commit, publish the branch, open a Pull Request targeting `main`, and verify the latest remote CI run before merging. Do not treat CI remote execution, branch protection, required checks, or PR previews as verified.

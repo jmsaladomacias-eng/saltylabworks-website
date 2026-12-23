@@ -63,7 +63,7 @@ Only one coding agent may modify the shared working tree at a time.
 - **Codex:** Implementation and technical corrections.
 - **Antigravity / Muse Code:** Independent review and QA when useful.
 - **User:** Repository owner; final approval and production authorization.
-- **GitHub:** Source control, Pull Requests, and CI (verify-only workflow implemented locally; pending remote verification).
+- **GitHub:** Source control, Pull Requests, and CI (verify-only workflow `.github/workflows/ci.yml` merged on `main` via PR #1; remote execution pending verification).
 - **Cloudflare:** Hosting and deployment.
 - **Playwright:** Browser automation and regression testing.
 
