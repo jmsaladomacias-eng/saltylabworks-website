@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:audit": "node --test scripts/check-audit-allowlist.test.mjs",
+    "audit:gate": "node scripts/check-audit-allowlist.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2"
