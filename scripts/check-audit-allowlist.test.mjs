@@ -201,10 +201,50 @@ describe('fail-closed behavior', () => {
         via: ['css-what', 'domutils'],
         nodes: ['node_modules/css-select'],
       },
+      'css-what': { name: 'css-what', severity: 'moderate', via: [], nodes: ['node_modules/css-what'] },
+      domutils: { name: 'domutils', severity: 'high', via: [], nodes: ['node_modules/domutils'] },
     });
     const result = evaluateAudit(data);
     assert.equal(result.gatedTotal, 0);
     assert.equal(result.blocking.length, 0);
+  });
+
+  it('rejects entries missing "via", even with critical severity', () => {
+    const data = report({
+      'odd-pkg': { name: 'odd-pkg', severity: 'critical', nodes: ['node_modules/odd-pkg'] },
+    });
+    assert.throws(() => evaluateAudit(data), AuditInputError);
+  });
+
+  it('accepts string references that resolve to a reported package', () => {
+    const data = report({
+      svgo: {
+        name: 'svgo',
+        severity: 'moderate',
+        via: ['css-select'],
+        nodes: ['node_modules/svgo'],
+      },
+      'css-select': {
+        name: 'css-select',
+        severity: 'moderate',
+        via: [],
+        nodes: ['node_modules/css-select'],
+      },
+    });
+    const result = evaluateAudit(data);
+    assert.equal(result.blocking.length, 0);
+  });
+
+  it('rejects dangling string references to unreported packages', () => {
+    const data = report({
+      svgo: {
+        name: 'svgo',
+        severity: 'moderate',
+        via: ['ghost-pkg'],
+        nodes: ['node_modules/svgo'],
+      },
+    });
+    assert.throws(() => evaluateAudit(data), AuditInputError);
   });
 
   it('allowlist contains exactly the nine authorized GHSA ids', () => {

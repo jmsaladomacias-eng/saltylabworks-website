@@ -90,12 +90,23 @@ export function evaluateAudit(data) {
     if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
       throw new AuditInputError(`Unexpected audit shape: entry for "${pkgName}" must be an object.`);
     }
-    if (!('via' in entry)) continue;
+    if (!('via' in entry)) {
+      throw new AuditInputError(`Unexpected audit shape: entry for "${pkgName}" is missing "via".`);
+    }
     if (!Array.isArray(entry.via)) {
       throw new AuditInputError(`Unexpected audit shape: "via" for "${pkgName}" must be an array.`);
     }
     for (const item of entry.via) {
-      if (typeof item === 'string') continue; // package cross-reference, not an advisory
+      if (typeof item === 'string') {
+        // Package cross-reference, not an advisory: valid only when it
+        // resolves to another entry of this same report.
+        if (!Object.hasOwn(vulnerabilities, item)) {
+          throw new AuditInputError(
+            `Unexpected audit shape: "${pkgName}" references unknown package "${item}".`,
+          );
+        }
+        continue;
+      }
       if (item === null || typeof item !== 'object' || Array.isArray(item)) {
         throw new AuditInputError(`Unexpected audit shape: advisory under "${pkgName}" must be an object.`);
       }
