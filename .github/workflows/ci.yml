@@ -37,5 +37,8 @@ jobs:
       - name: Run build and Playwright tests
         run: npm test
 
-      - name: Audit dependencies
-        run: npm audit --audit-level=high
+      - name: Run audit allowlist unit tests
+        run: npm run test:audit
+
+      - name: Audit dependencies (temporary GHSA allowlist)
+        run: npm run audit:gate

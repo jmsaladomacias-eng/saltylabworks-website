@@ -126,6 +126,12 @@ The automated rendered browser suite passes all 34 tests. Detailed visual inspec
 
 Continuous post-launch operation is governed by the lifecycle documented in `docs/WORKFLOW.md`; GitHub Actions CI has no remote execution yet. Pull Request previews and rollback infrastructure remain unverified target capabilities. Cloudflare Pages production deployment from main is active.
 
+## Audit allowlist work (uncommitted)
+
+- **Branch:** `chore/npm-audit-allowlist` (from `main`; PR #2 branch `docs/m1-ci-state-reconciliation` untouched).
+- **Change:** temporary, owner-authorized exception for nine transitive GHSA advisories (domutils/css-what). New gate `scripts/check-audit-allowlist.mjs` (exact-GHSA matching, fail-closed) with `node:test` suite `scripts/check-audit-allowlist.test.mjs` (15 tests, scenarios A–I); CI audit step replaced in `.github/workflows/ci.yml`; docs in `docs/security/npm-audit-allowlist.md` + `DECISIONS.md` entry. No dependency, Astro, or lockfile changes.
+- **Validation:** `npm run test:audit` 15/15 PASS; `npm run audit:gate` PASS on live data (2 allowlisted HIGH accepted, 0 blocking); `npm ci` PASS; `npm test` 34/34 PASS (requires localhost proxy bypass in sandboxed shells); `git diff --check` PASS.
+
 ## Last handover
 
 - **Last working agent:** Muse Code
